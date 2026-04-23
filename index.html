@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Horta • Hortifruti & Empório Saudável</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins + Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #fcfaf7;
+      color: #2e3b2c;
+    }
+    h1, h2, h3, h4, .navbar-brand, .fw-bold {
+      font-family: 'Poppins', sans-serif;
+    }
+    .bg-leaf-light {
+      background: linear-gradient(145deg, #f0f7e6 0%, #e2f0d6 100%);
+    }
+    .hero-organic {
+      background: linear-gradient(112deg, #1e3b1a 0%, #2d5a2a 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-organic::before {
+      content: "";
+      position: absolute;
+      top: -30%; left: -10%;
+      width: 250px; height: 250px;
+      background: rgba(255,255,240,0.05);
+      border-radius: 50%;
+    }
+    .hero-organic::after {
+      content: "🍃🥑🍅🥦";
+      font-size: 180px;
+      position: absolute;
+      bottom: -40px; right: -20px;
+      opacity: 0.1;
+      transform: rotate(10deg);
+      white-space: nowrap;
+    }
+    .hero-content { position: relative; z-index: 3; }
+    .badge-fresh {
+      background-color: #f4c27a;
+      color: #1e3b1a;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .section-title {
+      font-weight: 700;
+      display: inline-block;
+      border-bottom: 5px solid #7cb342;
+      padding-bottom: 10px;
+      margin-bottom: 2rem;
+    }
+    .icon-circle {
+      width: 64px; height: 64px;
+      background: #e6f0da;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d5a2a;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+    }
+    .card-info {
+      background: white;
+      border-radius: 28px;
+      border: none;
+      box-shadow: 0 20px 30px -8px rgba(45, 90, 42, 0.08);
+      transition: all 0.2s;
+      padding: 1.8rem 1.5rem;
+      height: 100%;
+    }
+    .info-line {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #edf2e6;
+    }
+    .info-line:last-child { border-bottom: none; }
+    .fruit-img {
+      border-radius: 28px;
+      object-fit: cover;
+      transition: transform 0.25s;
+      box-shadow: 0 12px 24px -8px rgba(0,0,0,0.12);
+    }
+    .fruit-img:hover { transform: scale(1.02); }
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+      border-radius: 40px;
+      padding: 0.6rem 1.8rem;
+      font-weight: 600;
+      border: none;
+    }
+    .btn-whatsapp:hover {
+      background-color: #1da85c;
+      color: white;
+    }
+    .btn-outline-leaf {
+      border: 2px solid #2d5a2a;
+      color: #2d5a2a;
+      border-radius: 40px;
+      font-weight: 600;
+      padding: 0.5rem 1.8rem;
+    }
+    .btn-outline-leaf:hover {
+      background: #2d5a2a;
+      color: white;
+    }
+    .map-mini {
+      background: #d9e3d0;
+      border-radius: 24px;
+      padding: 1.2rem;
+      text-align: center;
+      color: #1e3b1a;
+      border: 1px dashed #7fa36b;
+    }
+    footer {
+      background: #1e2e1c;
+      color: #e2f0d6;
+    }
+    .status-badge {
+      background: #2e7d32;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .text-leaf { color: #2d5a2a; }
+    .bg-soft-green { background-color: #eef6e9; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar orgânica -->
+<nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-2" href="#">
+      <i class="fas fa-leaf me-2" style="color: #7cb342;"></i>
+      <span style="color: #1e3b1a;">Casa</span><span style="color: #7cb342;">Horta</span>
+    </a>
+    <div class="ms-auto d-flex gap-2">
+      <a href="https://wa.me/5531998940726" target="_blank" class="btn btn-whatsapp d-none d-md-inline-flex align-items-center">
+        <i class="fab fa-whatsapp me-2"></i> (31) 99894-0726
+      </a>
+      <a href="tel:+5531998940726" class="btn btn-outline-leaf d-md-none">
+        <i class="fas fa-phone-alt"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section: frase inovadora + imagem fresca -->
+<section class="hero-organic py-5">
+  <div class="container hero-content py-3 py-md-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge-fresh mb-3"><i class="far fa-clock me-1"></i> Desde 2017 • Ativa e crescendo</span>
+        <h1 class="display-3 fw-bold mb-3" style="line-height: 1.2;">
+          Sabor que <span style="color: #f4c27a;">vem da terra</span>, saúde que vai pra mesa
+        </h1>
+        <p class="lead fs-4 mb-4 opacity-90">
+          “Hortifrúti selecionado, empório saudável e atendimento que inspira bem-estar.”
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#contato" class="btn btn-light btn-lg px-4 py-3 rounded-5 fw-semibold shadow-sm">
+            <i class="fas fa-store-alt me-2"></i>Nossa loja
+          </a>
+          <a href="https://wa.me/5531998940726" target="_blank" class="btn btn-outline-light btn-lg px-4 py-3 rounded-5 fw-semibold">
+            <i class="fab fa-whatsapp me-2"></i>Pedir pelo WhatsApp
+          </a>
+        </div>
+        <div class="mt-5 d-flex gap-4 text-white-50">
+          <div><i class="fas fa-apple-alt me-1"></i> Orgânicos selecionados</div>
+          <div><i class="fas fa-truck me-1"></i> Entrega na Savassi</div>
+          <div><i class="fas fa-star me-1 text-warning"></i> 9+ anos de tradição</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <!-- Imagem inovadora: cesta de hortifruti (pexels / unsplash placeholder) -->
+          <img src="https://images.pexels.com/photos/533360/pexels-photo-533360.jpeg?auto=compress&cs=tinysrgb&w=800" 
+               alt="Variedade de frutas e vegetais frescos" 
+               class="img-fluid fruit-img"
+               style="max-height: 450px; width: 100%; border-radius: 40px 40px 40px 8px;"
+               onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <div class="position-absolute bottom-0 start-0 bg-white p-3 rounded-4 shadow-lg m-3 d-flex align-items-center">
+            <i class="fas fa-carrot fa-2x me-2" style="color:#e67e22;"></i>
+            <div><strong>+200 itens</strong><br><small>frescos toda semana</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Destaques: ícones e frases curtas -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="icon-circle"><i class="fas fa-seedling"></i></div>
+        <h5 class="fw-bold">100% natural</h5>
+        <p class="text-secondary">seleção criteriosa</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="icon-circle"><i class="fas fa-calendar-check"></i></div>
+        <h5 class="fw-bold">9 anos</h5>
+        <p class="text-secondary">de frescor e confiança</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="icon-circle"><i class="fas fa-box-open"></i></div>
+        <h5 class="fw-bold">Empório</h5>
+        <p class="text-secondary">saudável e completo</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="icon-circle"><i class="fas fa-map-pin"></i></div>
+        <h5 class="fw-bold">Savassi</h5>
+        <p class="text-secondary">BH • MG</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco principal com todas as informações institucionais e imagens -->
+<section class="py-5 bg-soft-green">
+  <div class="container">
+    <div class="d-flex align-items-center mb-4">
+      <h2 class="section-title"><i class="fas fa-clipboard-list me-2"></i>Nossa essência</h2>
+      <span class="status-badge ms-3"><i class="fas fa-check-circle me-1"></i> ATIVA</span>
+    </div>
+    <div class="row g-4">
+      <!-- Coluna esquerda: dados oficiais -->
+      <div class="col-lg-7">
+        <div class="card-info">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <i class="fas fa-store fa-2x text-leaf"></i>
+            <h3 class="fw-bold mb-0">Casa Horta</h3>
+            <span class="ms-auto small bg-light px-3 py-1 rounded-5">Hortifruti & Empório</span>
+          </div>
+          <p class="text-secondary mb-4"><i class="fas fa-tag me-1"></i> Razão Social: Casa Horta Hortifruti Emporio Saudavel LTDA</p>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="info-line"><i class="fas fa-id-card me-2 text-leaf"></i><strong>CNPJ:</strong> 26.884.011/0001-75</div>
+              <div class="info-line"><i class="fas fa-file-invoice me-2 text-leaf"></i><strong>IE (MG):</strong> 002894676.00-44</div>
+              <div class="info-line"><i class="fas fa-calendar-alt me-2 text-leaf"></i><strong>Abertura:</strong> 17/01/2017 <span class="text-success fw-semibold">(9a 3m 6d)</span></div>
+              <div class="info-line"><i class="fas fa-chart-line me-2 text-leaf"></i><strong>CNAE principal:</strong> 47.24-5-00</div>
+              <div class="info-line"><i class="fas fa-apple-alt me-2 text-leaf"></i><strong>Atividade:</strong> Comércio varejista de hortifrutigranjeiros</div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-line"><i class="fas fa-envelope me-2"></i><strong>E-mail:</strong> claraslacerda@gmail.com</div>
+              <div class="info-line"><i class="fab fa-whatsapp me-2 text-success"></i><strong>WhatsApp:</strong> (31) 99894-0726</div>
+              <div class="info-line"><i class="fas fa-phone-alt me-2"></i><strong>Telefone:</strong> (31) 99894-0726</div>
+              <div class="info-line"><i class="fas fa-map-marker-alt me-2"></i><strong>Endereço:</strong> Rua Santa Rita Durão, 919</div>
+              <div class="info-line"><i class="fas fa-city me-2"></i><strong>Bairro:</strong> Savassi • CEP 30140-118</div>
+            </div>
+          </div>
+          <div class="mt-4 p-3 bg-white rounded-4 border">
+            <i class="fas fa-mail-bulk me-2 text-leaf"></i>
+            <strong>Correspondência:</strong> Casa Horta Hortifruti Emporio Saudavel LTDA – Rua Santa Rita Durão, 919, Savassi, Belo Horizonte – MG, 30140-118
+          </div>
+        </div>
+      </div>
+      <!-- Coluna direita: imagens inovadoras + localização -->
+      <div class="col-lg-5">
+        <div class="card-info d-flex flex-column">
+          <img src="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&cs=tinysrgb&w=600" 
+               alt="Hortifruti variado" class="img-fluid fruit-img mb-4" style="height: 180px; object-fit: cover;">
+          <h5 class="fw-bold"><i class="fas fa-location-dot me-2 text-leaf"></i>Visite nosso espaço</h5>
+          <p class="mb-2"><strong>Savassi, Belo Horizonte</strong><br>Rua Santa Rita Durão, 919 – fácil acesso</p>
+          <div class="map-mini mb-3">
+            <i class="fas fa-map-location-dot me-2"></i> Próximo à Praça da Savassi
+          </div>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-clock-history me-1"></i> Seg-Sáb 8h-19h</span>
+            <span><i class="bi bi-truck"></i> Delivery local</span>
+          </div>
+          <hr>
+          <p class="fst-italic small">"Frescor que você sente no primeiro olhar. Produtos selecionados diariamente."</p>
+          <div class="d-flex gap-2 mt-2">
+            <img src="https://images.pexels.com/photos/1435735/pexels-photo-1435735.jpeg?auto=compress&cs=tinysrgb&w=200" class="rounded-4" style="width:32%; height:80px; object-fit:cover;">
+            <img src="https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=200" class="rounded-4" style="width:32%; height:80px; object-fit:cover;">
+            <img src="https://images.pexels.com/photos/161440/coffee-strawberries-fruit-delicious-161440.jpeg?auto=compress&cs=tinysrgb&w=200" class="rounded-4" style="width:32%; height:80px; object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre + galeria de frescor -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6">
+        <span class="text-uppercase fw-semibold small text-secondary">Nossa história</span>
+        <h2 class="display-6 fw-bold mb-4">Da terra para sua <span style="color: #7cb342;">mesa com carinho</span></h2>
+        <p class="lead fs-6">Fundada em 17 de janeiro de 2017, a <strong>Casa Horta</strong> nasceu do desejo de oferecer alimentos frescos, saudáveis e de qualidade no coração da Savassi. Hoje, são <strong>9 anos e 3 meses</strong> dedicados ao bem-estar dos clientes.</p>
+        <p><i class="fas fa-check-circle me-2" style="color:#2e7d32;"></i> CNPJ 26.884.011/0001-75 • Ativa e com inscrição estadual regular.</p>
+        <p><i class="fas fa-check-circle me-2" style="color:#2e7d32;"></i> Hortifrúti, empório, orgânicos e produtos diferenciados.</p>
+        <div class="mt-4">
+          <a href="mailto:claraslacerda@gmail.com" class="btn btn-lg text-white me-3 px-4 rounded-5" style="background:#2d5a2a;"><i class="far fa-envelope me-1"></i> Enviar e-mail</a>
+          <a href="https://wa.me/5531998940726" target="_blank" class="btn btn-outline-leaf btn-lg px-4 rounded-5"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <img src="https://images.pexels.com/photos/1656666/pexels-photo-1656666.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid fruit-img" style="height:170px; width:100%;">
+          </div>
+          <div class="col-6">
+            <img src="https://images.pexels.com/photos/1257798/pexels-photo-1257798.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid fruit-img" style="height:170px; width:100%;">
+          </div>
+          <div class="col-12">
+            <img src="https://images.pexels.com/photos/533280/pexels-photo-533280.jpeg?auto=compress&cs=tinysrgb&w=800" class="img-fluid fruit-img mt-2" style="height:190px; width:100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção de contato direto e ícones informativos -->
+<section id="contato" class="py-5 bg-white border-top">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-6">Fale com a <span style="color:#7cb342;">Casa Horta</span></h2>
+      <p class="text-secondary">atendimento rápido e acolhedor</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="p-4 bg-soft-green rounded-4 h-100 text-center shadow-sm">
+          <div class="icon-circle bg-white mx-auto"><i class="fab fa-whatsapp fa-2x text-success"></i></div>
+          <h5>WhatsApp exclusivo</h5>
+          <p class="mb-1"><a href="https://wa.me/5531998940726" class="text-dark fw-bold text-decoration-none fs-5">(31) 99894-0726</a></p>
+          <small>Peça informações ou faça seu pedido</small>
+          <hr class="my-3">
+          <p class="mb-0"><i class="far fa-clock"></i> Resposta em minutos</p>
+        </div>
+      </div>
+      <div class="col-md-5 col-lg-4">
+        <div class="p-4 bg-soft-green rounded-4 h-100 text-center shadow-sm">
+          <div class="icon-circle bg-white mx-auto"><i class="fas fa-at fa-2x text-leaf"></i></div>
+          <h5>E-mail direto</h5>
+          <p><a href="mailto:claraslacerda@gmail.com" class="text-primary fw-semibold">claraslacerda@gmail.com</a></p>
+          <p class="small">Envie sugestões ou dúvidas</p>
+          <span class="badge bg-success"><i class="far fa-check-circle"></i> Atendimento personalizado</span>
+        </div>
+      </div>
+      <div class="col-md-5 col-lg-4">
+        <div class="p-4 bg-soft-green rounded-4 h-100 text-center shadow-sm">
+          <div class="icon-circle bg-white mx-auto"><i class="fas fa-qrcode fa-2x text-leaf"></i></div>
+          <h5>Documentação</h5>
+          <p>CNPJ 26.884.011/0001-75<br>IE 002894676.00-44</p>
+          <p class="mt-2"><i class="fas fa-file-invoice"></i> Emissão de nota fiscal</p>
+        </div>
+      </div>
+    </div>
+    <!-- Endereço completo destacado -->
+    <div class="mt-5 p-4 bg-white border rounded-4 shadow-lg">
+      <div class="row align-items-center">
+        <div class="col-md-9">
+          <i class="fas fa-truck fa-lg me-2" style="color:#7cb342;"></i>
+          <span class="fw-bold fs-5">Endereço para retirada / correspondência:</span><br>
+          Rua Santa Rita Durão, 919 – Savassi, Belo Horizonte – MG • CEP 30140-118
+        </div>
+        <div class="col-md-3 text-md-end mt-3 mt-md-0">
+          <button class="btn btn-outline-secondary rounded-5" onclick="copyAddress()"><i class="bi bi-copy"></i> Copiar endereço</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer com informações complementares e frase final -->
+<footer class="pt-5 pb-4">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-5">
+        <h4 class="fw-bold"><i class="fas fa-leaf me-2" style="color:#a5d6a5;"></i>Casa Horta</h4>
+        <p class="opacity-75">Hortifruti & Empório Saudável – tradição, frescor e sabor desde 2017.</p>
+        <div class="d-flex gap-3">
+          <i class="fab fa-instagram fa-xl"></i><i class="fab fa-facebook fa-xl"></i><i class="fab fa-whatsapp fa-xl"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5><i class="far fa-clock me-1"></i> Horário de funcionamento</h5>
+        <p>Segunda a Sábado: 8h às 19h<br>Domingo: 8h às 13h (empório)</p>
+        <p class="small">CNPJ 26.884.011/0001-75 • IE 002894676.00-44</p>
+      </div>
+      <div class="col-md-3">
+        <h5><i class="fas fa-shield-alt"></i> Confiança</h5>
+        <p>9 anos e 3 meses de mercado. Situação ATIVA junto à Receita Federal.</p>
+        <span class="badge bg-light text-dark p-2">CNAE 47.24-5-00</span>
+      </div>
+    </div>
+    <hr class="opacity-25 mt-4">
+    <div class="d-flex flex-wrap justify-content-between">
+      <small>© 2026 Casa Horta Hortifruti Emporio Saudavel LTDA – Todos os direitos reservados.</small>
+      <small><i class="fas fa-heart" style="color:#f4c27a;"></i> Cultivando saúde com inovação</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function copyAddress() {
+    const addr = "Rua Santa Rita Durão, 919 – Savassi, Belo Horizonte – MG, 30140-118";
+    navigator.clipboard?.writeText(addr);
+    alert("📋 Endereço copiado: " + addr);
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
